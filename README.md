@@ -38,12 +38,12 @@ jupyter lab
 - SAE는 인간에게 일관성 있는 힌트를 제시해주지만 정답은 SAE를 다루는 인간이 주관적으로 정의합니다.
 
 ## 실험 과정 요약
-- 1. 기초적인 SAE를 만들기
-- 2. decoder weight normalization, steering 방식 변경(sae encoder의 결과를 수정한 후 reconstruct VS sae decoder의 feature vector를 원본 activation에 원하는 강도로 더하기)
-- 3. 같은 다음 토큰 1개를 출력하는 Doppelganger Activation 찾기
-- 4. 다음 토큰 5개 이상을 똑같이 출력하는 더욱 정교한 Dopplegangers를 찾기 실패(hyperplane)
-- 5. 다음 토큰 5개 이상을 똑같이 출력하는 더욱 정교한 Dopplegangers를 찾기 성공(미래의 Activation에서 출발해서 과거의 Activation과 동일한 출력을 내는 같은 문장/문맥 내의 Dopplegangers를 찾기)
-- 6. Dopplegangers를 SAE를 통해서 분석하고 steering
+1. 기초적인 SAE를 만들기
+2. decoder weight normalization, steering 방식 변경(sae encoder의 결과를 수정한 후 reconstruct VS sae decoder의 feature vector를 원본 activation에 원하는 강도로 더하기)
+3. 같은 다음 토큰 1개를 출력하는 Doppelganger Activation 찾기
+4. 다음 토큰 5개 이상을 똑같이 출력하는 더욱 정교한 Dopplegangers를 찾기 실패(random vector)
+5. 다음 토큰 5개 이상을 똑같이 출력하는 더욱 정교한 Dopplegangers를 찾기 성공(hyperplane reflection VS 미래의 Activation에서 출발해서 과거의 Activation과 동일한 출력을 내는 같은 문장/문맥 내의 Dopplegangers를 찾기)
+6. Dopplegangers를 SAE를 통해서 분석하고 steering
 
 ## 배운 점
 - SAE는 Sparcity를 통해 feature vector들 간의 실질적인 interference를 최소화하는 방식으로 학습합니다.
